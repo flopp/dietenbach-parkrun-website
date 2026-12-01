@@ -179,7 +179,7 @@ const fitMap = (map, markers) => {
 
 if (window.L) {
   const meetingPoint = [48.001265, 7.806430];
-  const map = L.map("map");
+  const map = L.map("map", { gestureHandling: true });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -192,7 +192,7 @@ if (window.L) {
     document.querySelector(".map-fallback")?.remove();
   });
 
-  const parkAmenitiesMap = L.map("park-amenities-map");
+  const parkAmenitiesMap = L.map("park-amenities-map", { gestureHandling: true });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -232,7 +232,7 @@ if (window.L) {
     [48.000878, 7.803262],
     [47.998665, 7.792977]
   ];
-  const cafeMap = L.map("cafe-map");
+  const cafeMap = L.map("cafe-map", { gestureHandling: true });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -256,7 +256,7 @@ if (window.L) {
     document.querySelector("#cafe-map .map-fallback")?.remove();
   });
 
-  const courseMap = L.map("course-map");
+  const courseMap = L.map("course-map", { gestureHandling: true });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

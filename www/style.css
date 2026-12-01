@@ -1,5 +1,6 @@
 /* Site-specific additions on top of Blades CSS (blades.min.css). */
 html { scroll-behavior: smooth; }
+section { margin-bottom: calc(var(--pico-block-spacing-vertical) * 3); }
 section[id] { scroll-margin-top: 1rem; }
 
 .brand { text-decoration: none; }
@@ -33,6 +34,7 @@ article > .card-image, .card-image {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--pico-border-radius);
+  margin-bottom: var(--pico-spacing);
 }
 .photo {
   width: 100%;
