@@ -55,6 +55,9 @@ type config struct {
 		APIKey  string `json:"api_key"`
 		SheetID string `json:"sheet_id"`
 	} `json:"google"`
+	IndexNow struct {
+		Key string `json:"key"`
+	} `json:"indexnow"`
 	Wordpress struct {
 		Site       string `json:"site"`
 		Username   string `json:"username"`
@@ -234,6 +237,10 @@ func generateWithDependencies(sourceDir, imageDir, outputDir string, settings co
 		return err
 	}
 
+	if err := writeIndexNow(outputDir, settings.IndexNow.Key); err != nil {
+		return fmt.Errorf("write IndexNow: %w", err)
+	}
+
 	fmt.Printf("Generated site in %s\n", outputDir)
 	return nil
 }
@@ -261,6 +268,14 @@ func writeSitemap(outputDir string, pages []string, today time.Time) error {
 	}
 	if err := os.WriteFile(filepath.Join(outputDir, "sitemap.xml"), append([]byte(xml.Header), append(content, '\n')...), 0o644); err != nil {
 		return fmt.Errorf("write sitemap: %w", err)
+	}
+	return nil
+}
+
+func writeIndexNow(outputDir string, key string) error {
+	// write <key> to <key>.txt in the output directory
+	if err := os.WriteFile(filepath.Join(outputDir, key+".txt"), []byte(key), 0o644); err != nil {
+		return fmt.Errorf("write IndexNow key file: %w", err)
 	}
 	return nil
 }
