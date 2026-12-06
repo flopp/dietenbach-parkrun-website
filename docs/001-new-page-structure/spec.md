@@ -40,8 +40,8 @@ reference material to focused pages.
 - Adding a new visual design system.
 - Creating separate pages for every small topic before there is enough content
   to maintain them.
-- Removing useful historical data; the event archive remains available on its
-  own page.
+- Removing or dropping any existing content; every current section must be
+  relocated to an appropriate new page.
 
 ## Information architecture
 
@@ -75,6 +75,34 @@ The existing `events.html` should either become the implementation of
 `veranstaltungen.html` or remain as a compatibility URL that redirects or links
 to it.
 
+### Content migration rule
+
+The restructuring changes where content is presented, not whether it exists.
+Every existing section, subsection, map, image, external link and legal notice
+must be assigned to at least one of the new pages. The homepage may contain a
+short preview and link to the authoritative page, but content must not be
+deleted merely because it does not belong on the homepage.
+
+The initial migration mapping is:
+
+| Existing section | Destination |
+| --- | --- |
+| Treffpunkt and meeting-point map | `besuch.html` |
+| Weather | Homepage and `neuigkeiten.html` |
+| Arrival by bicycle, tram and car | `besuch.html` |
+| Course description and course map | `strecke.html` |
+| Contact, social channels and local groups | `ueber-uns.html` |
+| “So funktioniert parkrun”, first visit and volunteering | `einsteiger.html` and `ueber-uns.html` |
+| Future and past events, results and related links | `veranstaltungen.html` |
+| Cafés, picnic and café map | `besuch.html` |
+| Park amenities, map and supporting images | `strecke.html` |
+| Impressum, Datenschutz and Disclaimer | Dedicated legal pages |
+
+During implementation, this mapping must be extended if additional sections
+are found in the current site. A section may be presented in more than one
+context when that improves discoverability, but it must retain one
+authoritative destination.
+
 ## Homepage requirements
 
 The homepage must be shorter and current-information-first. Its content should
@@ -91,31 +119,41 @@ appear in this order:
 2. **Next parkrun status**
    - next date and start time
    - arrival time of 8:45
-   - Saturday weather, when available
+   - Saturday weather forecast, when available
+   - planned café and relevant practical information
    - explicit notice for cancellations or special events, when applicable
-3. **This week's information**
-   - café of the week
-   - latest photo album
-   - latest report and results
+3. **Latest event**
+   - date, event number and participant count
+   - prominent links to the complete results list, run report and photo album
+   - clear indication when one of the linked items is not yet available
+4. **Upcoming event details**
+   - a concise summary of the next event's date, start and arrival times
+   - weather forecast and planned café
    - volunteer request or other current announcement
-4. **Three audience paths**
+5. **Three audience paths**
    - “Neu bei parkrun?”
    - “Du besuchst Freiburg?”
    - “Du bist regelmäßig dabei?”
-5. **Short “How parkrun works” explanation**
+6. **Short “How parkrun works” explanation**
    - registration and barcode
    - arrival and briefing
    - running, walking or volunteering
    - results and community after the event
-6. **Latest event**
-   - one recent event with participant count and links to results, report and
-     photos
 7. **Location teaser**
    - compact meeting-point map or image
    - link to the complete visitor page
 
+The “Latest event” section is the primary retrospective feature on the
+homepage. Results, the run report and the photo album must be presented as
+three distinct, equally discoverable actions rather than being hidden in a
+generic archive link. The “Upcoming event details” section is the primary
+forward-looking feature and must remain useful when optional weather or café
+data is unavailable by showing an explicit fallback state.
+
 The homepage must not contain the complete event archive, the full café
 directory, the full park-amenities gallery, or all contact and legal details.
+Those sections must instead be available in full on their assigned destination
+pages.
 
 ## Page requirements
 
@@ -166,13 +204,18 @@ This page must provide a current-information stream or list for:
 
 - announcements and cancellations
 - special events
-- Saturday weather
-- café of the week
-- latest photos
-- reports and results
+- upcoming event weather forecast
+- planned café for the upcoming event
+- latest event, with prominent results, run report and photo album links
 - volunteer requests
 
-The homepage should show a concise preview of the latest items.
+The page should lead with two distinct sections: **Latest event** and
+**Upcoming event**. The latest-event section must prominently feature the
+results list, run report and photo album for the most recent event. The
+upcoming-event section must show the date, arrival and start times, weather
+forecast, planned café, and any cancellation, special-event or volunteer
+notice. Missing optional data must be labelled as unavailable rather than
+silently omitted.
 
 ### Veranstaltungen
 
@@ -202,6 +245,8 @@ This page must contain:
   same-page anchors.
 - The current page should have a clear active or otherwise understandable
   navigation state.
+- Latest-event and upcoming-event information should use consistent labels and
+  links wherever it appears.
 - All important content must remain accessible without JavaScript.
 - Maps and weather may progressively enhance their respective pages, with
   readable fallback text when unavailable.
@@ -219,6 +264,10 @@ This page must contain:
   cafés without scanning the full homepage.
 - A regular can find the next event, weather, latest photos and results from
   the homepage without opening the archive.
+- The homepage makes the latest event's results list, run report and photo
+  album prominent and separately actionable.
+- The homepage shows the upcoming event's weather forecast and planned café,
+  with explicit fallback text when either is unavailable.
 - The primary navigation contains the five proposed content destinations and
   does not expose every subsection individually.
 - The complete historical event data remains available.
