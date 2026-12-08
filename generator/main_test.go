@@ -92,7 +92,7 @@ func TestPublishToWordpressInBrowser(t *testing.T) {
 	}
 }
 
-func TestCafeIsDisplayedOnEventsPage(t *testing.T) {
+func TestCafeIsDisplayedOnHomePage(t *testing.T) {
 	events, _, err := prepareEvents(sheetData{
 		Headers: []string{"INDEX", "DATE", "TEMP", "SPECIAL", "RUNNERS", "RESULTS", "REPORT", "AUTHOR", "PHOTOS", "CAFE"},
 		Rows:    [][]string{{"42", "2026-11-07", "12.3", "", "27", "", "", "", "", "Küchenschelle"}},
@@ -101,7 +101,7 @@ func TestCafeIsDisplayedOnEventsPage(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	template, err := os.ReadFile(filepath.Join("..", "www", "events.html"))
+	template, err := os.ReadFile(filepath.Join("..", "www", "index.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -113,7 +113,7 @@ func TestCafeIsDisplayedOnEventsPage(t *testing.T) {
 		!strings.Contains(html, "<td>12.3 °C</td>") ||
 		!strings.Contains(html, "<th scope=\"col\">Café</th>") ||
 		!strings.Contains(html, "<td>Küchenschelle</td>") {
-		t.Errorf("events page does not display the temperature and cafe columns: %s", html)
+		t.Errorf("home page does not display the temperature and cafe columns: %s", html)
 	}
 }
 
@@ -194,7 +194,7 @@ func TestSiteTemplatesReferenceFingerprintedBlades(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, name := range []string{"index.html", "events.html"} {
+	for _, name := range []string{"index.html"} {
 		t.Run(name, func(t *testing.T) {
 			source, err := os.ReadFile(filepath.Join(sourceDir, name))
 			if err != nil {
@@ -250,12 +250,8 @@ func TestGenerateCopiesAssetsAndResizesReferencedImages(t *testing.T) {
 		}
 	}
 
-	template := `<link rel="stylesheet" href="blades.min.css"><link rel="stylesheet" href="style.css"><img src="../images/park.jpg"><script src="main.js"></script>{{if .Events}}<table><thead><tr><th>Nr.</th><th>Datum</th><th>Teilnehmer</th><th>Ergebnisse</th><th>Bericht</th><th>Fotos</th></tr></thead><tbody>{{range .LatestEvents}}<tr><td>{{.Index}}</td><td>{{.Date}}</td><td>{{.Runners}}</td><td><a href="{{.ResultsURL}}">Ergebnisse</a></td><td>{{if .ReportURL}}<a href="{{.ReportURL}}">Bericht</a>{{end}}{{if .ReportAuthor}} · {{.ReportAuthor}}{{end}}</td><td>{{if .PhotosURL}}<a href="{{.PhotosURL}}">Album öffnen</a>{{end}}</td></tr>{{end}}</tbody></table>{{end}}<a href="events.html">All events</a>`
+	template := `<link rel="stylesheet" href="blades.min.css"><link rel="stylesheet" href="style.css"><img src="../images/park.jpg"><script src="main.js"></script>{{if .Events}}<table><thead><tr><th>Nr.</th><th>Datum</th><th>Teilnehmer</th><th>Ergebnisse</th><th>Bericht</th><th>Fotos</th></tr></thead><tbody>{{range .LatestEvents}}<tr><td>{{.Index}}</td><td>{{.Date}}</td><td>{{.Runners}}</td><td><a href="{{.ResultsURL}}">Ergebnisse</a></td><td>{{if .ReportURL}}<a href="{{.ReportURL}}">Bericht</a>{{end}}{{if .ReportAuthor}} · {{.ReportAuthor}}{{end}}</td><td>{{if .PhotosURL}}<a href="{{.PhotosURL}}">Album</a>{{end}}</td></tr>{{end}}</tbody></table>{{end}}`
 	if err := os.WriteFile(filepath.Join(sourceDir, "index.html"), []byte(template), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	eventsTemplate := `<link rel="stylesheet" href="blades.min.css"><link rel="stylesheet" href="style.css"><table><thead><tr><th>Nr.</th><th>Datum</th><th>Special</th><th>Café</th><th>Teilnehmer</th><th>Ergebnisse</th><th>Bericht</th><th>Fotos</th></tr></thead><tbody>{{range .Events}}<tr><td>{{.Index}}</td><td>{{.Date}}</td><td>{{.Special}}</td><td>{{.Cafe}}</td><td>{{.Runners}}</td><td><a href="{{.ResultsURL}}">Ergebnisse</a></td><td>{{if .ReportURL}}<a href="{{.ReportURL}}">Bericht</a>{{end}}{{if .ReportAuthor}} · {{.ReportAuthor}}{{end}}</td><td>{{if .PhotosURL}}<a href="{{.PhotosURL}}">Album öffnen</a>{{end}}</td></tr>{{end}}</tbody></table>`
-	if err := os.WriteFile(filepath.Join(sourceDir, "events.html"), []byte(eventsTemplate), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	wordPressEventsTemplate := `<table><tbody>{{range .Events}}<tr><td>{{.Index}}</td><td>{{.Date}}</td></tr>{{end}}</tbody></table>`
@@ -324,8 +320,7 @@ func TestGenerateCopiesAssetsAndResizesReferencedImages(t *testing.T) {
 		t.Fatalf("parse sitemap: %v", err)
 	}
 	wantURLs := map[string]bool{
-		"https://parkrun.freiburg.run/":            true,
-		"https://parkrun.freiburg.run/events.html": true,
+		"https://parkrun.freiburg.run/": true,
 	}
 	for _, entry := range sitemap.URLs {
 		if !wantURLs[entry.Location] {
@@ -370,36 +365,9 @@ func TestGenerateCopiesAssetsAndResizesReferencedImages(t *testing.T) {
 	if got := strings.Count(string(html), "<tr>"); got != latestEventCount+1 {
 		t.Errorf("main page table rows including header = %d, want %d", got, latestEventCount+1)
 	}
-	if !strings.Contains(string(html), `href="events.html"`) {
-		t.Errorf("main page is missing link to all-events page: %s", html)
+	if _, err := os.Stat(filepath.Join(outputDir, "events.html")); !os.IsNotExist(err) {
+		t.Errorf("events.html should not be generated, stat error = %v", err)
 	}
-
-	allEventsHTML, err := os.ReadFile(filepath.Join(outputDir, "events.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(allEventsHTML), `<a href="https://example.com/report">Bericht</a> · Author &lt;script&gt;`) {
-		t.Errorf("all-events HTML is missing escaped report and author: %s", allEventsHTML)
-	}
-	if !strings.Contains(string(allEventsHTML), `<a href="https://photos.google.com/album">Album öffnen</a>`) {
-		t.Errorf("all-events HTML is missing photo album link: %s", allEventsHTML)
-	}
-	if strings.Contains(string(allEventsHTML), "<script>alert(1)</script>") {
-		t.Errorf("all-events HTML did not escape sheet data: %s", allEventsHTML)
-	}
-	if got := strings.Count(string(allEventsHTML), "<tr>"); got != 11 {
-		t.Errorf("all-events page rows = %d, want 11 including every source row", got)
-	}
-	if !strings.Contains(string(allEventsHTML), "<td>1</td>") || !strings.Contains(string(allEventsHTML), "<td>not numeric</td>") || !strings.Contains(string(allEventsHTML), "<td>8</td>") {
-		t.Errorf("all-events page does not preserve the source rows: %s", allEventsHTML)
-	}
-	if !strings.Contains(string(allEventsHTML), "<th>Café</th>") || !strings.Contains(string(allEventsHTML), "<td>Küchenschelle</td>") {
-		t.Errorf("all-events page does not display the cafe column: %s", allEventsHTML)
-	}
-	if !strings.Contains(string(allEventsHTML), `href="`+stylesheetPath+`"`) || !strings.Contains(string(allEventsHTML), `href="`+bladesPath+`"`) {
-		t.Errorf("all-events page does not reference the fingerprinted stylesheet: %s", allEventsHTML)
-	}
-
 	wordPressEventsHTML, err := os.ReadFile(filepath.Join(outputDir, "events-wordpress.html"))
 	if err != nil {
 		t.Fatal(err)
@@ -410,7 +378,7 @@ func TestGenerateCopiesAssetsAndResizesReferencedImages(t *testing.T) {
 	if !strings.Contains(string(wordPressEventsHTML), "<td>8</td><td>2999-10-17</td>") {
 		t.Errorf("WordPress events page did not render the future source row: %s", wordPressEventsHTML)
 	}
-	for _, page := range [][]byte{html, allEventsHTML} {
+	for _, page := range [][]byte{html} {
 		if strings.Contains(string(page), `href="events-wordpress.html"`) {
 			t.Errorf("site page links to the unlinked WordPress events page: %s", page)
 		}

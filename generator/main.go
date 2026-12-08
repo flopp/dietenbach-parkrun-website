@@ -197,20 +197,6 @@ func generateWithDependencies(sourceDir, imageDir, outputDir string, settings co
 		return err
 	}
 
-	eventsTemplatePath := filepath.Join(sourceDir, "events.html")
-	eventsTemplate, err := os.ReadFile(eventsTemplatePath)
-	if err != nil {
-		return fmt.Errorf("read events page template %q: %w", eventsTemplatePath, err)
-	}
-	rendered, err = renderTemplate(string(eventsTemplate), data)
-	if err != nil {
-		return fmt.Errorf("render events page template: %w", err)
-	}
-	rendered = fingerprintAssetReferences(rendered, frameworkPath, stylesheetPath, scriptPath)
-	if err := writePage("events.html", rendered); err != nil {
-		return err
-	}
-
 	wordPressEventsTemplatePath := filepath.Join(sourceDir, "events-wordpress.html")
 	wordPressEventsTemplate, err := os.ReadFile(wordPressEventsTemplatePath)
 	if err != nil {
