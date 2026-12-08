@@ -183,7 +183,11 @@ func generateWithDependencies(sourceDir, imageDir, outputDir string, settings co
 	if err != nil {
 		return err
 	}
-	data := pageData{Updated: today.Format("15:04 02.01.2006"), Events: displayEvents, LatestEvents: latestEvents}
+	data := pageData{
+		Updated:      today.Format("15:04 02.01.2006"),
+		Events:       displayEvents,
+		LatestEvents: latestEvents,
+	}
 	rendered, err := renderTemplate(string(templateContent), data)
 	if err != nil {
 		return fmt.Errorf("render HTML template: %w", err)
