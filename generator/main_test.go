@@ -109,11 +109,10 @@ func TestCafeIsDisplayedOnHomePage(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(html, "<th scope=\"col\">Temperatur</th>") ||
-		!strings.Contains(html, "<td>12.3 °C</td>") ||
-		!strings.Contains(html, "<th scope=\"col\">Café</th>") ||
-		!strings.Contains(html, "<td>Küchenschelle</td>") {
-		t.Errorf("home page does not display the temperature and cafe columns: %s", html)
+	if !strings.Contains(html, "<th scope=\"col\">Details</th>") ||
+		!strings.Contains(html, "12.3 °C") ||
+		!strings.Contains(html, "Küchenschelle") {
+		t.Errorf("home page does not display the temperature and cafe details: %s", html)
 	}
 }
 

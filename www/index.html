@@ -13,7 +13,7 @@
   <header class="container">
     <nav aria-label="Hauptnavigation">
       <ul>
-        <li><a href="#start"><strong>Dietenbach parkrun</strong><br><small>(Inoffizielle Info-Seite)</small></a></li>
+        <li><a href="#start"><strong>Dietenbach parkrun</strong><br><small>(Inoffizielle Infoseite)</small></a></li>
       </ul>
       <ul>
         <li><a href="#links">Links</a></li>
@@ -24,8 +24,8 @@
 
   <main class="container" id="start">
     <hgroup>
-      <h1>Dietenbach parkrun</h1>
-      <p>Veranstaltungen, Ergebnisse und Rückblicke aus Freiburg.</p>
+      <h1>Infoseite zum Dietenbach parkrun</h1>
+      <p>Hier findest du alle Informationen zu vergangenen Veranstaltungen des Dietenbach parkruns.</p>
     </hgroup>
     <section id="links">
       <h2>Links</h2>
@@ -55,13 +55,9 @@
             <tr>
               <th scope="col">Nr.</th>
               <th scope="col">Datum</th>
-              <th scope="col">Special</th>
-              <th scope="col">Temperatur</th>
-              <th scope="col">Café</th>
+              <th scope="col">Details</th>
               <th scope="col">Teilnehmer</th>
-              <th scope="col">Ergebnisse</th>
-              <th scope="col">Bericht</th>
-              <th scope="col">Fotos</th>
+              <th scope="col">Links</th>
             </tr>
           </thead>
           <tbody>
@@ -69,13 +65,17 @@
             <tr>
               <td>{{.Index}}</td>
               <td>{{.Date}}{{if .Future}}<br>(zukünftig){{end}}</td>
-              <td>{{.Special}}</td>
-              <td>{{if .Temperature}}{{.Temperature}} °C{{end}}</td>
-              <td>{{.Cafe}}</td>
+              <td>
+                {{if .Special}}<span role="img" aria-label="Special">⭐</span> {{.Special}}{{end}}
+                {{if .Temperature}}<br><span role="img" aria-label="Temperatur">🌡️</span> {{.Temperature}} °C{{end}}
+                {{if .Cafe}}<br><span role="img" aria-label="Café">☕</span> {{.Cafe}}{{end}}
+              </td>
               <td>{{.Runners}}</td>
-              <td>{{if .ResultsURL}}<a href="{{.ResultsURL}}">Ergebnisse</a>{{end}}</td>
-              <td>{{if .ReportURL}}<a href="{{.ReportURL}}">Bericht</a>{{end}}{{if .ReportAuthor}} · {{.ReportAuthor}}{{end}}</td>
-              <td>{{if .PhotosURL}}<a href="{{.PhotosURL}}">Album</a>{{end}}</td>
+              <td>
+                {{if .ResultsURL}}<a href="{{.ResultsURL}}">Ergebnisse</a><br>{{end}}
+                {{if .ReportURL}}<a href="{{.ReportURL}}">Bericht{{if .ReportAuthor}} ({{.ReportAuthor}}){{end}}</a><br>{{end}}
+                {{if .PhotosURL}}<a href="{{.PhotosURL}}">Fotos</a>{{end}}
+              </td>
             </tr>
             {{end}}
           </tbody>
