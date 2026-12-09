@@ -1,5 +1,6 @@
 // COUNTER
 const visitorHistory = document.querySelector(".visitor-count-history");
+const visitorTotal = document.querySelector("#visitor-count-total");
 if (visitorHistory) {
   const counterReadOnlyStorageKey = "dietenbach-counter-read-only";
   let counterReadOnly = false;
@@ -32,7 +33,8 @@ if (visitorHistory) {
       return response.json();
     })
     .then((counts) => {
-      if (!Array.isArray(counts.dailyCounts) ||
+      if (!Number.isSafeInteger(counts.total) || counts.total < 0 ||
+        !Array.isArray(counts.dailyCounts) ||
         counts.dailyCounts.some((day) =>
           !day || !Number.isSafeInteger(day.count) || day.count < 0
         )) {
@@ -40,6 +42,9 @@ if (visitorHistory) {
       }
 
       visitorHistory.textContent = counts.dailyCounts.map(({ count }) => count).join(" ");
+      if (visitorTotal) {
+        visitorTotal.textContent = counts.total;
+      }
     })
     .catch((error) => {
       console.error(error);
@@ -294,8 +299,8 @@ if (window.L) {
       }
     });
 } else {
-  document.querySelector("#course-map .map-fallback").textContent =
+  document.querySelector("#course-map .map-fallback")?.textContent =
     "Die Kartenbibliothek konnte nicht geladen werden. Öffne die Originalkarte in Google My Maps.";
-  document.querySelector("#park-amenities-map .map-fallback").textContent =
+  document.querySelector("#park-amenities-map .map-fallback")?.textContent =
     "Die Karte des Dietenbachparks konnte nicht geladen werden.";
 }
