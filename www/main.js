@@ -1,6 +1,5 @@
 // COUNTER
 const visitorHistory = document.querySelector(".visitor-count-history");
-const visitorTotal = document.querySelector("#visitor-count-total");
 if (visitorHistory) {
   const counterReadOnlyStorageKey = "dietenbach-counter-read-only";
   let counterReadOnly = false;
@@ -42,9 +41,6 @@ if (visitorHistory) {
       }
 
       visitorHistory.textContent = counts.dailyCounts.map(({ count }) => count).join(" ");
-      if (visitorTotal) {
-        visitorTotal.textContent = counts.total;
-      }
     })
     .catch((error) => {
       console.error(error);
