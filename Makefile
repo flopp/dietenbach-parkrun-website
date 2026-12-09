@@ -1,4 +1,4 @@
-.PHONY: generate serve
+.PHONY: generate serve test test-js
 
 generate-only:
 	@go run ./generator/main.go -output .out -cache .cache -config secrets.json
@@ -15,6 +15,9 @@ serve:
 
 test:
 	go test ./...
+
+test-js:
+	node --test tests/main.test.js
 
 
 upload: generate

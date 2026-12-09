@@ -17,6 +17,7 @@
       </ul>
       <ul>
         <li><a href="#links">Links</a></li>
+        <li><a href="#wetter">Wetter</a></li>
         <li><a href="#veranstaltungen">Veranstaltungen</a></li>
       </ul>
     </nav>
@@ -53,6 +54,18 @@
           </p>
         </article>
       </div>
+    </section>
+
+    <section id="wetter">
+      <h2>Wetter für den nächsten parkrun</h2>
+      <article>
+        <p id="weather-date"></p>
+        <div aria-live="polite">
+          <p id="weather-status">Für die Wettervorhersage wird JavaScript benötigt.</p>
+          <div id="weather-details" hidden></div>
+        </div>
+        <small>Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
+      </article>
     </section>
 
     <section id="veranstaltungen">
@@ -112,6 +125,7 @@
       <article>
         <h2>Datenschutz</h2>
         <p>Diese Website setzt keine Cookies.</p>
+        <p>Für die Wettervorhersage wird eine Anfrage an Open-Meteo gesendet.</p>
         <p>Für die Verarbeitung auf verlinkten externen Seiten sind deren jeweilige Betreiber verantwortlich.</p>
       </article>
     </div>
